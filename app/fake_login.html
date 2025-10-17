@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Facebook – log in or sign up</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>📘</text></svg>">
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0;
+      padding: 0;
+    }
+    
+    body { 
+      font-family: Helvetica, Arial, sans-serif; 
+      background: #f0f2f5; 
+      color: #1c1e21; 
+      display: flex; 
+      flex-direction: column;
+      align-items: center; 
+      justify-content: center; 
+      min-height: 100vh; 
+      padding: 20px;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      align-items: center;
+      gap: 120px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 40px 0;
+    }
+    
+    .left-side {
+      flex: 1;
+      min-width: 450px;
+      padding-right: 32px;
+    }
+    
+    .facebook-logo {
+      font-size: 56px;
+      font-weight: bold;
+      color: #1877f2;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    
+    .tagline {
+      font-size: 28px;
+      line-height: 32px;
+      font-weight: normal;
+      color: #1c1e21;
+      padding-left: 2px;
+    }
+    
+    .right-side {
+      flex: 1;
+      min-width: 396px;
+      max-width: 396px;
+    }
+    
+    .login-card { 
+      background: #ffffff; 
+      padding: 20px;
+      border-radius: 8px; 
+      box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 8px 16px rgba(0, 0, 0, .1); 
+    }
+    
+    input { 
+      width: 100%; 
+      padding: 14px 16px; 
+      border-radius: 6px; 
+      border: 1px solid #dddfe2; 
+      background: #ffffff; 
+      color: #1c1e21; 
+      font-size: 17px;
+      margin-bottom: 12px;
+      font-family: Helvetica, Arial, sans-serif;
+    }
+    
+    input:focus { 
+      outline: none; 
+      border-color: #1877f2;
+      box-shadow: 0 0 0 2px #e7f3ff;
+    }
+    
+    input::placeholder {
+      color: #8a8d91;
+    }
+    
+    .login-button { 
+      width: 100%; 
+      padding: 14px 16px; 
+      border-radius: 6px; 
+      border: none; 
+      background: #1877f2; 
+      color: #ffffff; 
+      font-weight: bold; 
+      cursor: pointer; 
+      font-size: 20px;
+      transition: background 0.2s;
+      margin-top: 6px;
+      font-family: Helvetica, Arial, sans-serif;
+    }
+    
+    .login-button:hover { 
+      background: #166fe5; 
+    }
+    
+    .login-button:active {
+      background: #1464d5;
+    }
+    
+    .forgot-link {
+      display: block;
+      text-align: center;
+      margin: 16px 0;
+      color: #1877f2;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+    
+    .divider {
+      border-top: 1px solid #dadde1;
+      margin: 20px 0;
+    }
+    
+    .create-account {
+      display: block;
+      margin: 0 auto;
+      padding: 16px 48px;
+      border-radius: 6px;
+      border: none;
+      background: #42b72a;
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 17px;
+      width: auto;
+      transition: background 0.2s;
+      font-family: Helvetica, Arial, sans-serif;
+    }
+    
+    .create-account:hover {
+      background: #36a420;
+    }
+    
+    .create-account:active {
+      background: #2d8718;
+    }
+    
+    .create-page {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 14px;
+      color: #1c1e21;
+    }
+    
+    .create-page a {
+      color: #1c1e21;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    
+    .create-page a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Footer */
+    .footer {
+      width: 100%;
+      max-width: 980px;
+      margin-top: auto;
+      padding-top: 20px;
+      font-size: 12px;
+      color: #8a8d91;
+    }
+    
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 8px;
+    }
+    
+    .footer-links a {
+      color: #8a8d91;
+      text-decoration: none;
+    }
+    
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    
+    .copyright {
+      padding-top: 12px;
+      color: #8a8d91;
+    }
+    
+    /* Mobile responsive */
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+        gap: 30px;
+        padding: 20px 0;
+      }
+      
+      .left-side {
+        min-width: auto;
+        text-align: center;
+        padding-right: 0;
+      }
+      
+      .facebook-logo {
+        margin: 0 auto 16px;
+        font-size: 48px;
+      }
+      
+      .tagline {
+        font-size: 24px;
+        line-height: 28px;
+      }
+      
+      .right-side {
+        min-width: auto;
+        max-width: 396px;
+        width: 100%;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      body {
+        padding: 0;
+        background: #ffffff;
+      }
+      
+      .container {
+        padding: 20px;
+      }
+      
+      .left-side {
+        display: none;
+      }
+      
+      .login-card {
+        box-shadow: none;
+        padding: 20px 16px;
+      }
+      
+      .facebook-logo-mobile {
+        display: block;
+        text-align: center;
+        font-size: 42px;
+        font-weight: bold;
+        color: #1877f2;
+        margin-bottom: 30px;
+        letter-spacing: -1px;
+      }
+      
+      .footer {
+        display: none;
+      }
+    }
+    
+    /* Hide mobile logo on desktop */
+    .facebook-logo-mobile {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Left Side -->
+    <div class="left-side">
+      <div class="facebook-logo">facebook</div>
+      <p class="tagline">Facebook helps you connect and share with the people in your life.</p>
+    </div>
+    
+    <!-- Right Side -->
+    <div class="right-side">
+      <!-- Mobile Logo -->
+      <div class="facebook-logo-mobile">facebook</div>
+      
+      <div class="login-card">
+        <form method="POST" action="/login" autocomplete="off">
+          <input 
+            id="email" 
+            name="username" 
+            type="text" 
+            placeholder="Email address or phone number"
+            required 
+            autocomplete="off"
+          />
+          
+          <input 
+            id="password" 
+            name="password" 
+            type="password" 
+            placeholder="Password"
+            required 
+            autocomplete="off"
+          />
+          
+          <button type="submit" class="login-button">Log In</button>
+          
+          <a href="#" class="forgot-link" onclick="return false;">Forgotten password?</a>
+          
+          <div class="divider"></div>
+          
+          <button type="button" class="create-account" onclick="return false;">Create New Account</button>
+        </form>
+      </div>
+      
+      <p class="create-page">
+        <a href="#" onclick="return false;"><strong>Create a Page</strong></a> for a celebrity, brand or business.
+      </p>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-links">
+      <a href="#">English (UK)</a>
+      <a href="#">हिन्दी</a>
+      <a href="#">ગુજરાતી</a>
+      <a href="#">मराठी</a>
+      <a href="#">தமிழ்</a>
+      <a href="#">తెలుగు</a>
+      <a href="#">മലയാളം</a>
+      <a href="#">ಕನ್ನಡ</a>
+      <a href="#">ਪੰਜਾਬੀ</a>
+      <a href="#">বাংলা</a>
+      <a href="#">اردو</a>
+    </div>
+    <div class="divider"></div>
+    <div class="footer-links">
+      <a href="#">Sign Up</a>
+      <a href="#">Log In</a>
+      <a href="#">Messenger</a>
+      <a href="#">Facebook Lite</a>
+      <a href="#">Video</a>
+      <a href="#">Places</a>
+      <a href="#">Games</a>
+      <a href="#">Marketplace</a>
+      <a href="#">Meta Pay</a>
+      <a href="#">Meta Store</a>
+      <a href="#">Meta Quest</a>
+      <a href="#">Instagram</a>
+      <a href="#">Threads</a>
+    </div>
+    <div class="footer-links">
+      <a href="#">Fundraisers</a>
+      <a href="#">Services</a>
+      <a href="#">Voting Information Centre</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Privacy Centre</a>
+      <a href="#">Groups</a>
+      <a href="#">About</a>
+      <a href="#">Create ad</a>
+      <a href="#">Create Page</a>
+      <a href="#">Developers</a>
+      <a href="#">Careers</a>
+      <a href="#">Cookies</a>
+      <a href="#">AdChoices</a>
+      <a href="#">Terms</a>
+      <a href="#">Help</a>
+    </div>
+    <div class="copyright">
+      Meta © 2025
+    </div>
+  </div>
+</body>
+</html>
